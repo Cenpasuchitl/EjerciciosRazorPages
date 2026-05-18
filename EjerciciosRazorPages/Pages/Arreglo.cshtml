@@ -1,0 +1,49 @@
+﻿@page
+@model EjerciciosRazorPages.Pages.ArregloModel
+@{
+    ViewData["Title"] = "Estadísticas de Arreglos";
+}
+
+<h3>Generador de Números Aleatorios Estadísticos</h3>
+
+<form method="post">
+    <button type="submit">Generar Arreglo y Calcular</button>
+</form>
+
+@if (Model.Procesado)
+{
+    <br />
+    <div style="display: flex; gap: 60px; font-family: monospace;">
+        <div>
+            <strong>Arreglo Aleatorio</strong>
+            <div style="margin-top: 5px;">
+                @foreach (var num in Model.Numeros)
+                {
+                    <div>@num</div>
+                }
+            </div>
+        </div>
+
+        <div>
+            <strong>Arreglo Ordenado</strong>
+            <div style="margin-top: 5px;">
+                @foreach (var num in Model.NumerosOrdenados)
+                {
+                    <div>@num</div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ccc; width: 300px;" />
+
+    <div style="font-size: 1.1em; line-height: 1.6;">
+        <div><strong>Suma:</strong> @Model.Suma</div>
+        <div><strong>Promedio:</strong> @Model.Promedio.ToString("F2")</div>
+        <div><strong>Moda:</strong> @Model.Moda</div>
+        <div>
+            <strong>Mediana:</strong>
+            (@Model.NumerosOrdenados[9] + @Model.NumerosOrdenados[10])/2 = @Model.Mediana
+        </div>
+    </div>
+}

@@ -1,0 +1,19 @@
+﻿@page
+@model EjerciciosRazorPages.Pages.IMCModel
+@{
+}
+<h3>Calculo de IMC</h3>
+<form method="post">
+	<p>Peso: <input type="text" asp-for="peso" /></p>
+	<p>Altura: <input type="text" asp-for="altura" /></p>
+	<p><input type="submit" value="Calcular"></></p>
+</form>
+@if (Model.imc != 0)
+{
+	<div>
+		<strong>Tu IMC es de  = @Model.imc</strong>
+	</div>
+	<div>
+		<strong>Y es un:  @Model.resultado</strong>
+	</div>
+}

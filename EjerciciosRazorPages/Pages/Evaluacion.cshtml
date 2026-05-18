@@ -1,0 +1,38 @@
+﻿@page
+@model EjerciciosRazorPages.Pages.EvaluacionModel
+@{
+    ViewData["Title"] = "Comprobación de Igualdad";
+}
+
+<h3>Comprobar Igualdad: (ax + by)^n</h3>
+
+<form method="post">
+    <p>Valor de a: <input type="number" step="any" asp-for="a" required /></p>
+    <p>Valor de b: <input type="number" step="any" asp-for="b" required /></p>
+    <p>Valor de x: <input type="number" step="any" asp-for="x" required /></p>
+    <p>Valor de y: <input type="number" step="any" asp-for="y" required /></p>
+    <p>Valor de n (Potencia): <input type="number" min="0" asp-for="n" required /></p>
+    <p><input type="submit" value="Calcular" /></p>
+</form>
+
+@if (Model.Procesado)
+{
+    <br />
+    <div>
+        <strong>Resultado Directo:</strong> @Model.ResultadoDirecto
+    </div>
+    <div>
+        <strong>Resultado Sumatoria:</strong> @Model.ResultadoSumatoria
+    </div>
+    <br />
+    <div>
+        @if (Model.CumpleIgualdad)
+        {
+            <strong style="color: green; font-size: 1.2em;">Sí se cumple la igualdad.</strong>
+        }
+        else
+        {
+            <strong style="color: red; font-size: 1.2em;">No se cumple la igualdad.</strong>
+        }
+    </div>
+}

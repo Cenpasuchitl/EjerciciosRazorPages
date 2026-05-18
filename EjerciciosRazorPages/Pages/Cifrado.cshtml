@@ -1,0 +1,30 @@
+﻿@page
+@model EjerciciosRazorPages.Pages.CifradoModel
+@{
+}
+@{
+}
+<h3>Cifrado de mensaje</h3>
+<form method="post">
+	<p>Numero: <input type="number" asp-for="numeroC" /></p>
+	<p>Mensaje: <input type="text" asp-for="mensajeC" /></p>
+	<p><input type="submit" value="Cifrar"></></p>
+</form>
+@if (!string.IsNullOrEmpty(Model.mensajeC))
+{
+	<div>
+		<strong>@Model.resultado</strong>
+	</div>
+}
+<h3>Descrifrado de mensaje</h3>
+<form method="post">
+	<p>Numero: <input type="number" asp-for="numeroD" /></p>
+	<p>Mensaje: <input type="text" asp-for="mensajeD" /></p>
+	<p><input type="submit" value="Descifrar"></></p>
+</form>
+@if (!string.IsNullOrEmpty(Model.mensajeD))
+{
+	<div>
+		<strong>@Model.resultado</strong>
+	</div>
+}
